@@ -10,23 +10,6 @@ export const Container = styled.div`
   height: 100vh;
 `;
 
-export const TopBackground = styled.div`
-  background: linear-gradient(to right, #fe7e5d, #7f3841);
-  height: 30vh;
-  width: 90vw;
-  max-width: 800px;
-  border-radius: 30px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  img {
-    max-width: 100%;
-    max-height: 100%;
-  }
-`;
-
 export const Form = styled.form`
   display: flex;
   flex-direction: column;
@@ -67,27 +50,6 @@ export const Input = styled.input`
   box-sizing: border-box;
 `;
 
-export const Button = styled.button`
-  border: none;
-  background: linear-gradient(180deg, #fe7e5d 0%, #7f3841 100%);
-  font-size: 16px;
-  color: #fff;
-  padding: 16px 32px;
-  width: auto;
-  cursor: pointer;
-  border-radius: 30px;
-  transition: all 0.2s ease;
-
-  &:hover {
-    opacity: 0.8;
-    transform: translateY(-2px);
-  }
-
-  &:active {
-    opacity: 0.5;
-    transform: translateY(0);
-  }
-`;
 export const InputLabel = styled.label`
   color: #fff;
   font-size: 12px;

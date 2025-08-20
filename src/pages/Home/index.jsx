@@ -1,9 +1,10 @@
 import { useRef } from "react";
 import api from "../../services/api";
+import { useNavigate } from 'react-router-dom'
+
 
 
 import {
-  Button,
   Container,
   ContainerInput,
   Field,
@@ -11,15 +12,18 @@ import {
   Input,
   InputLabel,
   Title,
-  TopBackground,
+
 } from "./styles";
 
-import UsersImage from "../../assets/user2.png";
+import Button from "../../components/Button";
+import TopBackground from "../../components/TopBackground";
 
 export default function Home() {
   const inputName = useRef(null);
   const inputDataDeCriacao = useRef(null);
   const inputEmail = useRef(null);
+  const navigate = useNavigate();
+
 
   async function registerNewUser() {
     try {
@@ -38,9 +42,7 @@ export default function Home() {
 
   return (
     <Container>
-      <TopBackground>
-        <img src={UsersImage} />
-      </TopBackground>
+      <TopBackground />
 
       <Form>
         <Title>Cadastrar Usuário</Title>
@@ -71,8 +73,9 @@ export default function Home() {
           <Input type="email" placeholder="E-mail do usuário" ref={inputEmail} />
         </div>
 
-        <Button type="button" onClick={registerNewUser}>Cadastrar Usuário</Button>
+        <Button type="button" theme="primary" onClick={registerNewUser}>Cadastrar Usuário</Button>
       </Form >
+      <Button type="button" onClick={() => navigate('/lista-de-usuarios')}>Listar Usuários</Button>
     </Container >
   );
 }
