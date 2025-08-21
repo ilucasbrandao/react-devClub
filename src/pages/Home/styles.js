@@ -19,13 +19,6 @@ export const Form = styled.form`
   max-width: 500px;
 `;
 
-export const Title = styled.h2`
-  color: #fff;
-  text-align: center;
-  font-size: 38px;
-  font-weight: 600;
-`;
-
 export const Field = styled.div`
   display: flex;
   flex-direction: column;

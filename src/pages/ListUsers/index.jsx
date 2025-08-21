@@ -1,20 +1,34 @@
 import TopBackground from "../../components/TopBackground";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import api from "../../services/api";
+import TitleDefault from '../../components/Title'
+import { data } from "react-router-dom";
 
 export default function ListUsers() {
+    const [users, setUser] = useState([])
+
+
+
     useEffect(() => {
         async function getUsers() {
-            const userFromApi = await api.get("/usuarios");
-            console.log(userFromApi);
+            const { data } = await api.get("/usuarios");
+            console.log(data);
         }
-        getUsers();
+        getUsers(data);
     }, []);
 
     return (
         <div>
             <TopBackground />
-            <h1>Listagem de usuários</h1>
+            <TitleDefault>Listagem de usuários</TitleDefault>
+
+            {users.map((user) => (
+                <div key={user.id}>
+                    <p>{user.name}</p>
+                    <p>{user.email}</p>
+                    <p>{user.dataDeCriacao}</p>
+                </div>
+            ))}
         </div>
     );
 }

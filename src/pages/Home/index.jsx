@@ -11,12 +11,12 @@ import {
   Form,
   Input,
   InputLabel,
-  Title,
 
 } from "./styles";
 
 import Button from "../../components/Button";
 import TopBackground from "../../components/TopBackground";
+import Title from "../../components/Title/style";
 
 export default function Home() {
   const inputName = useRef(null);
