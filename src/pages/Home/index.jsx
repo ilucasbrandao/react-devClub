@@ -1,8 +1,6 @@
 import { useRef } from "react";
 import api from "../../services/api";
-import { useNavigate } from 'react-router-dom'
-
-
+import { useNavigate } from "react-router-dom";
 
 import {
   Container,
@@ -10,13 +8,12 @@ import {
   Field,
   Form,
   Input,
+  Title,
   InputLabel,
-
 } from "./styles";
 
 import Button from "../../components/Button";
 import TopBackground from "../../components/TopBackground";
-import Title from "../../components/Title/style";
 
 export default function Home() {
   const inputName = useRef(null);
@@ -24,18 +21,16 @@ export default function Home() {
   const inputEmail = useRef(null);
   const navigate = useNavigate();
 
-
   async function registerNewUser() {
     try {
-      const user = await api.post('http://localhost:3000/usuarios', {
+      const user = await api.post("http://localhost:3000/usuarios", {
         name: inputName.current.value,
         dataDeCriacao: new Date(inputDataDeCriacao.current.value),
-        email: inputEmail.current.value
+        email: inputEmail.current.value,
       });
 
       console.log("Usuário cadastrado:", user.data);
-    }
-    catch (error) {
+    } catch (error) {
       console.error("Erro ao cadastrar usuário:", error);
     }
   }
@@ -47,9 +42,7 @@ export default function Home() {
       <Form>
         <Title>Cadastrar Usuário</Title>
 
-
         <ContainerInput>
-
           <Field>
             <InputLabel>
               Nome <span> *</span>
@@ -61,21 +54,32 @@ export default function Home() {
             <InputLabel>
               Data de criação <span> *</span>
             </InputLabel>
-            <Input type="date" placeholder="Data da criação" ref={inputDataDeCriacao} />
+            <Input
+              type="date"
+              placeholder="Data da criação"
+              ref={inputDataDeCriacao}
+            />
           </Field>
-
         </ContainerInput>
 
-        <div style={{ width: '100%' }}>
+        <div style={{ width: "100%" }}>
           <InputLabel>
             E-mail <span> *</span>
           </InputLabel>
-          <Input type="email" placeholder="E-mail do usuário" ref={inputEmail} />
+          <Input
+            type="email"
+            placeholder="E-mail do usuário"
+            ref={inputEmail}
+          />
         </div>
 
-        <Button type="button" theme="primary" onClick={registerNewUser}>Cadastrar Usuário</Button>
-      </Form >
-      <Button type="button" onClick={() => navigate('/lista-de-usuarios')}>Listar Usuários</Button>
-    </Container >
+        <Button type="button" theme="primary" onClick={registerNewUser}>
+          Cadastrar Usuário
+        </Button>
+      </Form>
+      <Button type="button" onClick={() => navigate("/lista-de-usuarios")}>
+        Listar Usuários
+      </Button>
+    </Container>
   );
 }

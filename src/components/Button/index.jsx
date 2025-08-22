@@ -9,6 +9,6 @@ export default function DefaultButton({ children, theme, ...props }) { // childr
 }
 
 DefaultButton.propTypes = { // método de validação
-    children: PropTypes.node.isRequired, // children herda os métodos, por não ser um objeto, deve ser declarado como node e haver a isRequired.
+    children: PropTypes.node.isRequired, // children herda os métodos, por não ser um objeto, deve ser declarado como node . isRequired.
     theme: PropTypes.string
 }
