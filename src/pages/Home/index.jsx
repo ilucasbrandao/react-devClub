@@ -19,6 +19,7 @@ export default function Home() {
   const inputName = useRef(null);
   const inputDataDeCriacao = useRef(null);
   const inputEmail = useRef(null);
+  const inputPassword = useRef(null)
   const navigate = useNavigate();
 
   async function registerNewUser() {
@@ -27,6 +28,7 @@ export default function Home() {
         name: inputName.current.value,
         dataDeCriacao: new Date(inputDataDeCriacao.current.value),
         email: inputEmail.current.value,
+        password: inputPassword.current.value
       });
 
       console.log("Usuário cadastrado:", user.data);
@@ -70,6 +72,14 @@ export default function Home() {
             type="email"
             placeholder="E-mail do usuário"
             ref={inputEmail}
+          />
+          <InputLabel>
+            Senha <span> *</span>
+          </InputLabel>
+          <Input
+            type="password"
+            placeholder="Senha do usuário"
+            ref={inputPassword}
           />
         </div>
 

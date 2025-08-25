@@ -1,6 +1,7 @@
 import TopBackground from "../../components/TopBackground";
 import { useEffect, useState } from "react";
 import api from "../../services/api";
+import moment from "moment-timezone";
 import { data } from "react-router-dom";
 import {
     Avatar,
@@ -12,7 +13,6 @@ import {
 } from "./style";
 import { Button } from "../../components/Button/styles";
 import Trash from "../../assets/trash.png";
-import moment from "moment";
 import { useNavigate } from "react-router-dom";
 
 export default function ListUsers() {
@@ -26,7 +26,15 @@ export default function ListUsers() {
             setUser(data);
         }
         getUsers(data);
-    }, []);
+    }, [])
+
+    async function deleteUser(id) {
+        await api.delete(`/usuarios/${id}`)
+        const updatedUsers = users.filter(user => user.id !== id)
+        getUsers(deleteUser)
+    }
+
+
 
     return (
         <Container>
@@ -41,7 +49,7 @@ export default function ListUsers() {
                         <div>
                             <h3>{user.name}</h3>
                             <p>{user.email}</p>
-                            <p>{moment(user.dataDeCriacao).format("DD/MM/YYYY")}</p>
+                            <p><span>Criado em:</span> {moment(user.dataDeCriacao).tz("America/Sao_Paulo").format("DD/MM/YYYY")}</p>
                         </div>
                         <Lixeira src={Trash} alt="icone-lixeira" />
                     </CardUser>

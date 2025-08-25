@@ -43,16 +43,21 @@ export const CardUser = styled.div`
   }
   p {
     color: #fff;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 200;
   }
+
+  span {
+    color: darkgray;
+    font-size: 10px;
+  }
 `;
-export const Lixeira = styled.div`
+export const Lixeira = styled.img`
   cursor: pointer;
   width: 24px;
   height: 24px;
-  padding-left: 30px;
-  color: #fff;
+  margin-left: 30px;
+  filter: brightness(0) invert(1);
 
   &:hover {
     opacity: 0.8;
@@ -61,6 +66,7 @@ export const Lixeira = styled.div`
     opacity: 0.5;
   }
 `;
+
 export const Avatar = styled.img`
   height: 80px;
 `;

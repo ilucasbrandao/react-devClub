@@ -7,6 +7,7 @@ export const Container = styled.div`
   align-items: center;
   justify-content: space-evenly;
   padding: 20px;
+  gap: 10px;
   height: 100vh;
 `;
 
@@ -14,7 +15,7 @@ export const Form = styled.form`
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 20px;
+  gap: 18px;
   width: 100%;
   max-width: 500px;
 `;

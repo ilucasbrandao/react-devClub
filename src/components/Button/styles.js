@@ -8,7 +8,7 @@ export const Button = styled.button`
       : "transparent"};
   font-size: 16px;
   color: #fff;
-  padding: 16px 32px;
+  padding: 14px 32px;
   width: auto;
   cursor: pointer;
   border-radius: 30px;
