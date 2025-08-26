@@ -18,23 +18,32 @@ import { useNavigate } from "react-router-dom";
 export default function ListUsers() {
     const navigate = useNavigate();
 
-    const [users, setUser] = useState([]);
+    const [users, setUsers] = useState([]);
 
     useEffect(() => {
         async function getUsers() {
             const { data } = await api.get("/usuarios");
-            setUser(data);
+            setUsers(data);
         }
-        getUsers(data);
-    }, [])
+        getUsers();
+    }, []);
 
     async function deleteUser(id) {
-        await api.delete(`/usuarios/${id}`)
-        const updatedUsers = users.filter(user => user.id !== id)
-        getUsers(deleteUser)
+        try {
+            if (!id) {
+                console.warn("ID do usuário está indefinido:", id);
+                return;
+            }
+
+            console.log("Deletando usuário com ID:", id);
+            await api.delete(`/usuarios/${id}`);
+
+            const updatedUsers = users.filter(user => user.id !== id);
+            setUsers(updatedUsers);
+        } catch (error) {
+            console.error("Erro ao deletar usuário:", error);
+        }
     }
-
-
 
     return (
         <Container>
@@ -51,7 +60,11 @@ export default function ListUsers() {
                             <p>{user.email}</p>
                             <p><span>Criado em:</span> {moment(user.dataDeCriacao).tz("America/Sao_Paulo").format("DD/MM/YYYY")}</p>
                         </div>
-                        <Lixeira src={Trash} alt="icone-lixeira" />
+                        {user.id && (
+                            <Lixeira src={Trash} alt="icone-lixeira" onClick={() => deleteUser(user.id)} />
+                        )}
+
+
                     </CardUser>
                 ))}
             </ContainerUsers>

@@ -38,12 +38,12 @@ export const CardUser = styled.div`
 
   h3 {
     color: #fff;
-    font-size: 20px;
+    font-size: 18px;
     text-transform: capitalize;
   }
   p {
     color: #fff;
-    font-size: 14px;
+    font-size: 12px;
     font-weight: 200;
   }
 
