@@ -2,7 +2,6 @@ import TopBackground from "../../components/TopBackground";
 import { useEffect, useState } from "react";
 import api from "../../services/api";
 import moment from "moment-timezone";
-import { data } from "react-router-dom";
 import {
     Avatar,
     CardUser,
