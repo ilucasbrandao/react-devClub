@@ -28,6 +28,9 @@ export default function ListUsers() {
     }, []);
 
     async function deleteUser(id) {
+        if (!confirm("Realmente deseja deletar este usuário?")) {
+            return;
+        }
         try {
             if (!id) {
                 console.warn("ID do usuário está indefinido:", id);

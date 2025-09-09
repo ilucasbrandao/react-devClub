@@ -22,17 +22,42 @@ export default function Home() {
   const inputPassword = useRef(null)
   const navigate = useNavigate();
 
+  function formatDate(date) {
+    if (!date) return null;
+    return new Date(date).toISOString().split("T")[0];
+  }
+
   async function registerNewUser() {
+    // pega os valores direto dos refs
+    const name = inputName.current.value;
+    const dataDeCriacao = inputDataDeCriacao.current.value;
+    const email = inputEmail.current.value;
+    const password = inputPassword.current.value;
+
+    // validação
+    if (!name || !email || !password) {
+      alert("Preencha todos os campos obrigatórios!");
+      return;
+    }
+
     try {
-      const user = await api.post("http://localhost:3000/usuarios", {
-        name: inputName.current.value,
-        dataDeCriacao: new Date(inputDataDeCriacao.current.value),
-        email: inputEmail.current.value,
-        password: inputPassword.current.value
+      const response = await api.post("http://localhost:3001/usuarios", {
+        name,
+        dataDeCriacao: formatDate(dataDeCriacao),
+        email,
+        password,
       });
 
-      console.log("Usuário cadastrado:", user.data);
+      alert("Usuário cadastrado com sucesso!");
+      console.log("Usuário cadastrado:", response.data);
+
+      // limpa os campos
+      inputName.current.value = "";
+      inputDataDeCriacao.current.value = "";
+      inputEmail.current.value = "";
+      inputPassword.current.value = "";
     } catch (error) {
+      alert("Erro ao cadastrar usuário. Verifique os dados e tente novamente.");
       console.error("Erro ao cadastrar usuário:", error);
     }
   }
