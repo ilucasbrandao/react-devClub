@@ -57,6 +57,8 @@ export default function Home() {
       inputEmail.current.value = "";
       inputPassword.current.value = "";
     } catch (error) {
+      console.log("API base URL:", import.meta.env.VITE_API_BASE_URL);
+
       alert("Erro ao cadastrar usuário. Verifique os dados e tente novamente.");
       console.error("Erro ao cadastrar usuário:", error);
     }
