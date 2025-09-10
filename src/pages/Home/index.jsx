@@ -41,7 +41,7 @@ export default function Home() {
     }
 
     try {
-      const response = await api.post("http://localhost:3001/usuarios", {
+      const response = await api.post("/usuarios", {
         name,
         dataDeCriacao: formatDate(dataDeCriacao),
         email,
